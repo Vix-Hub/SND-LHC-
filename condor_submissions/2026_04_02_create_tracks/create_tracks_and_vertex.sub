@@ -1,0 +1,16 @@
+executable = /afs/cern.ch/work/v/viboccia/public/condor_submissions/SND@LHC/Vertexing_Tests_MC/2026_02_04_create_tracks/create_tracks_and_vertex.sh
+arguments = $(ClusterID) $(EVENT) 
+output = output/vtx.$(ClusterId).$(EVENT).out
+error = error/vtx.$(ClusterId).$(EVENT).err
+log = log/vtx.$(ClusterId).log
+
++JobFlavour = "microcentury"
+request_memory = 3GB
+notification = Never
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+requirements = Machine =!= LastRemoteHost
+on_exit_remove          = (ExitBySignal == False) && ((ExitCode == 1) || (ExitCode == 0))
+max_retries             = 3
+max_materialize = 500
+queue EVENT from seq 0 99 |
+#queue EVENT from job_ids.txt
